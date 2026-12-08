@@ -1,0 +1,15 @@
+.frise { position: relative; max-width: 860px; margin-left: 8px; }
+.frise-rail, .frise-remplie { position: absolute; left: 0; top: 6px; width: 3px; border-radius: 3px; }
+.frise-rail { bottom: 6px; background: var(--line); }
+.frise-remplie { background: var(--copper); max-height: calc(100% - 12px); }
+
+.etape { position: relative; padding: 0 0 56px 48px; }
+.etape::before {
+  content: ""; position: absolute; left: -7px; top: 6px; width: 17px; height: 17px; border-radius: 50%;
+  background: var(--bg); border: 3px solid var(--line); transition: border-color .3s, background .3s;
+}
+.etape.allumee::before { border-color: var(--copper); background: var(--copper); }
+.etape-quand { font-weight: 700; color: var(--copper); font-size: 15px; }
+.etape h4 { font-size: 26px; letter-spacing: -.02em; line-height: 1.2; margin: 2px 0 4px; }
+.etape-ou { color: var(--cream); opacity: .7; font-size: 15.5px; margin-bottom: 8px; }
+.etape p { color: var(--muted); max-width: 620px; }

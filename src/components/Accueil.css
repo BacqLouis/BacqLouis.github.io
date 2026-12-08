@@ -1,0 +1,63 @@
+.accueil {
+  min-height: 100vh; position: relative;
+  display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 4vw;
+  padding: 120px 5vw 80px;
+}
+/* halo chaud derrière la photo */
+.accueil::before {
+  content: ""; position: absolute; right: 12%; top: 18%; width: 640px; height: 640px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(224, 122, 63, .22), rgba(224, 122, 63, .05) 45%, transparent 68%);
+  pointer-events: none;
+}
+
+.salut { font-size: 20px; color: var(--muted); margin-bottom: 6px; }
+.accueil h1 { font-size: clamp(58px, 8.6vw, 128px); line-height: .92; font-weight: 800; letter-spacing: -.045em; }
+
+.phrase {
+  margin: 26px 0 28px; font-size: clamp(22px, 2.4vw, 32px); font-weight: 500;
+  display: flex; flex-wrap: wrap; gap: 0 .35em; align-items: baseline;
+}
+.mots-fenetre { display: inline-block; height: 1.25em; overflow: hidden; vertical-align: bottom; }
+.mots-colonne { display: flex; flex-direction: column; }
+.mots-colonne span { height: 1.25em; line-height: 1.25em; color: var(--copper); font-weight: 700; white-space: nowrap; }
+
+.intro { max-width: 540px; color: var(--muted); font-size: 18.5px; }
+.intro b { color: var(--cream); font-weight: 500; }
+.accueil-boutons { margin-top: 38px; }
+
+/* photo en arche */
+.portrait { position: relative; justify-self: center; width: min(380px, 80%); }
+.arche {
+  position: relative; z-index: 2; aspect-ratio: 3 / 4; overflow: hidden;
+  border-radius: 999px 999px 28px 28px; border: 3px solid var(--copper); background: var(--copper-d);
+  transform: rotate(2deg); transition: transform .5s;
+}
+.portrait:hover .arche { transform: rotate(0); }
+.arche img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.arche-ombre {
+  position: absolute; inset: 0; z-index: 1; border-radius: 999px 999px 28px 28px;
+  background: var(--copper); opacity: .25; transform: translate(18px, 18px) rotate(2deg);
+}
+.autocollant {
+  position: absolute; z-index: 3; left: -46px; bottom: 52px;
+  background: var(--cream); color: #16130f; padding: 12px 18px; border-radius: 16px;
+  font-weight: 700; font-size: 15px; line-height: 1.25; transform: rotate(-6deg);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .4);
+}
+.autocollant small { display: block; font-weight: 500; color: #6b655c; font-size: 13px; }
+.point-vert {
+  display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--live);
+  margin-right: 8px; vertical-align: 1px; animation: pulsation 2s infinite;
+}
+@keyframes pulsation {
+  0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, .6); }
+  70% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+}
+
+@media (max-width: 900px) {
+  .accueil { grid-template-columns: 1fr; padding-top: 100px; }
+  .portrait { order: -1; width: 240px; }
+  .autocollant { left: -20px; }
+  .accueil::before { width: 420px; height: 420px; right: -10%; top: 4%; }
+}

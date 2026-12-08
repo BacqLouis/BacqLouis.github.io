@@ -1,0 +1,11 @@
+.bande {
+  background: var(--copper); color: #140b05;
+  transform: rotate(-2deg); margin: 40px -20px; padding: 18px 0;
+  overflow: hidden; white-space: nowrap;
+}
+.bande-ligne {
+  display: inline-flex; will-change: transform;
+  font-size: clamp(32px, 4.4vw, 58px); font-weight: 800; letter-spacing: -.03em; text-transform: uppercase;
+}
+.bande-ligne span { display: inline-flex; gap: 38px; padding-right: 38px; }
+.bande-ligne i { font-style: normal; opacity: .45; }

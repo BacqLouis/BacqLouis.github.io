@@ -1,0 +1,64 @@
+/* --- grands projets --- */
+.projet-phare { display: grid; grid-template-columns: .9fr 1.1fr; gap: 5vw; margin-bottom: 140px; }
+.projet-cote { position: sticky; top: 120px; align-self: start; }
+.projet-contexte { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: var(--copper); font-size: 15px; margin-bottom: 14px; }
+.projet-contexte img { width: 28px; height: 28px; border-radius: 8px; }
+.projet-phare h3 { font-size: clamp(38px, 4.4vw, 64px); line-height: 1; font-weight: 800; letter-spacing: -.04em; margin-bottom: 20px; }
+.projet-cote > p { color: var(--muted); font-size: 18px; margin-bottom: 24px; max-width: 480px; }
+.projet-cote > p b { color: var(--cream); font-weight: 500; }
+.projet-cote .stack { margin-bottom: 28px; }
+
+.captures { display: grid; gap: 26px; }
+.capture { border-radius: 24px; overflow: hidden; background: var(--card); border: 1px solid var(--line); }
+.capture figcaption { padding: 16px 22px; font-size: 15px; color: var(--muted); border-top: 1px solid var(--line); }
+.capture figcaption b { color: var(--cream); font-weight: 700; }
+/* fond façon carte du jeu derrière les deux overlays */
+.overlay-duo {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 26px;
+  background:
+    radial-gradient(ellipse at 25% 80%, rgba(40, 80, 55, .55), transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(90, 60, 30, .45), transparent 55%),
+    #0b0f0c;
+}
+.overlay-duo img { border-radius: 10px; box-shadow: 0 14px 34px rgba(0, 0, 0, .55); }
+
+/* --- comparateur Decathlon --- */
+.comparateur {
+  position: relative; aspect-ratio: 800 / 499; border-radius: 24px; overflow: hidden;
+  border: 1px solid var(--line); cursor: ew-resize; user-select: none; touch-action: none;
+}
+.comparateur img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.comparateur .dessus { clip-path: inset(0 calc(100% - var(--x)) 0 0); }
+.poignee { position: absolute; top: 0; bottom: 0; left: var(--x); width: 3px; background: var(--copper); transform: translateX(-50%); }
+.poignee::after {
+  content: "⟷"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 48px; height: 48px; border-radius: 50%; background: var(--copper); color: #140b05;
+  display: grid; place-items: center; font-weight: 800; font-size: 20px; box-shadow: 0 8px 24px rgba(0, 0, 0, .4);
+}
+.etiquette { position: absolute; bottom: 14px; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; background: rgba(14, 16, 19, .82); }
+.etiquette.gauche { left: 14px; }
+.etiquette.droite { right: 14px; }
+
+/* --- petites cartes --- */
+.cartes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: start; }
+.carte {
+  background: var(--card); border-radius: 24px; padding: 28px; overflow: hidden;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.carte.in { transition: opacity .7s ease, transform .3s, background .3s; }
+.carte.in:hover { transform: translateY(-6px); background: #1f232a; }
+.carte-image { margin: -28px -28px 6px; aspect-ratio: 16 / 10; overflow: hidden; }
+.carte-image img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .5s; }
+.carte:hover .carte-image img { transform: scale(1.05); }
+.carte-annee { font-size: 14px; color: var(--copper); font-weight: 700; }
+.carte h4 { font-size: 24px; line-height: 1.15; letter-spacing: -.02em; }
+.carte p { color: var(--muted); font-size: 15.5px; }
+.carte-lien { color: var(--copper); white-space: nowrap; }
+.carte .stack span { font-size: 13px; padding: 4px 11px; }
+
+@media (max-width: 900px) {
+  .projet-phare { grid-template-columns: 1fr; margin-bottom: 90px; }
+  .projet-cote { position: static; }
+  .cartes { grid-template-columns: 1fr; }
+  .overlay-duo { padding: 14px; gap: 10px; }
+}

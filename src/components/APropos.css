@@ -1,0 +1,18 @@
+.apropos { display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; align-items: start; }
+.apropos-phrase { font-size: clamp(26px, 2.8vw, 40px); line-height: 1.25; font-weight: 500; letter-spacing: -.02em; }
+.apropos-phrase em { font-style: normal; color: var(--copper); }
+
+.chiffres { display: grid; gap: 14px; }
+.chiffre {
+  background: var(--card); border-radius: 22px; padding: 22px 26px;
+  display: flex; gap: 18px; align-items: center;
+}
+.chiffre.in { transition: opacity .7s ease, transform .25s; }
+.chiffre.in:hover { transform: translateX(6px); }
+.chiffre b { font-size: 34px; font-weight: 800; color: var(--copper); min-width: 72px; letter-spacing: -.04em; }
+.chiffre p { color: var(--muted); font-size: 15.5px; }
+.chiffre p strong { display: block; color: var(--cream); font-weight: 700; font-size: 17px; }
+
+@media (max-width: 900px) {
+  .apropos { grid-template-columns: 1fr; }
+}

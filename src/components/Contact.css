@@ -1,0 +1,5 @@
+.contact { text-align: center; padding: 160px 5vw 120px; }
+.contact h2 { font-size: clamp(48px, 8vw, 120px); font-weight: 800; letter-spacing: -.05em; line-height: .95; }
+.contact h2 span { color: var(--copper); }
+.contact p { color: var(--muted); font-size: 19px; margin: 22px 0 40px; }
+.contact-boutons { justify-content: center; }
