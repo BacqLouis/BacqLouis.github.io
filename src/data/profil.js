@@ -7,7 +7,12 @@ export const contact = {
 };
 
 // Fins de phrase qui défilent dans l'accueil : « Je cherche une alternance pour créer des… »
-export const motsAccueil = ['outils web.', 'applis full-stack.', 'outils pour le transport.'];
+export const motsAccueil = [
+  'créer des applis full-stack.',
+  'apprendre sur le terrain.',
+  'résoudre de vrais problèmes.',
+  'trouver ce que j’aime vraiment.',
+];
 
 export const qualites = ['Curieux', 'Autonome', 'Ponctuel', 'Assidu', 'Communicant'];
 

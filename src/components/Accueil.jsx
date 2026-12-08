@@ -11,12 +11,12 @@ export default function Accueil() {
         <Reveal as="p" className="salut">Salut, moi c'est</Reveal>
         <Reveal as="h1">Louis<br />Bacquet</Reveal>
         <Reveal className="phrase">
-          <span>Je cherche une alternance pour créer des</span>
+          <span>Je cherche une alternance pour</span>
           <MotsQuiDefilent mots={motsAccueil} />
         </Reveal>
         <Reveal as="p" className="intro">
-          En 2<sup>e</sup> année de <b>BUT Informatique</b> à l'IUT du Littoral. J'ai codé une appli qui
-          me coache en direct sur League of Legends, et je travaille avec des <b>agents IA</b> au quotidien.
+          En 2<sup>e</sup> année de <b>BUT Informatique</b> à l'IUT du Littoral. Je développe des
+          applis <b>web et de bureau</b>, de l'interface jusqu'à la base de données.
         </Reveal>
         <Reveal className="boutons accueil-boutons">
           <a className="btn btn-plein" href="#projets">
