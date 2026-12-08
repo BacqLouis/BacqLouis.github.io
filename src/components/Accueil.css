@@ -33,7 +33,7 @@
   transform: rotate(2deg); transition: transform .5s;
 }
 .portrait:hover .arche { transform: rotate(0); }
-.arche img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.arche img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
 .arche-ombre {
   position: absolute; inset: 0; z-index: 1; border-radius: 999px 999px 28px 28px;
   background: var(--copper); opacity: .25; transform: translate(18px, 18px) rotate(2deg);

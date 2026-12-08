@@ -1,7 +1,7 @@
 import Reveal from './Reveal.jsx';
 import MotsQuiDefilent from './MotsQuiDefilent.jsx';
 import { motsAccueil } from '../data/profil.js';
-import photo from '../assets/photo-cv.jpg';
+import photo from '../assets/photo.jpg';
 import './Accueil.css';
 
 export default function Accueil() {
