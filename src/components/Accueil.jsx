@@ -1,4 +1,3 @@
-import Reveal from './Reveal.jsx';
 import MotsQuiDefilent from './MotsQuiDefilent.jsx';
 import { motsAccueil } from '../data/profil.js';
 import photo from '../assets/photo.jpg';
@@ -8,17 +7,17 @@ export default function Accueil() {
   return (
     <header className="accueil">
       <div>
-        <Reveal as="p" className="salut">Salut, moi c'est</Reveal>
-        <Reveal as="h1">Louis<br />Bacquet</Reveal>
-        <Reveal className="phrase">
+        <p className="salut">Salut, moi c'est</p>
+        <h1>Louis<br />Bacquet</h1>
+        <div className="phrase">
           <span>Je cherche une alternance pour</span>
           <MotsQuiDefilent mots={motsAccueil} />
-        </Reveal>
-        <Reveal as="p" className="intro">
+        </div>
+        <p className="intro">
           En 2<sup>e</sup> année de <b>BUT Informatique</b> à l'IUT du Littoral. Je développe des
           applis <b>web et de bureau</b>, de l'interface jusqu'à la base de données.
-        </Reveal>
-        <Reveal className="boutons accueil-boutons">
+        </p>
+        <div className="boutons accueil-boutons">
           <a className="btn btn-plein" href="#projets">
             Voir mes projets
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
@@ -26,17 +25,17 @@ export default function Accueil() {
             </svg>
           </a>
           <a className="btn btn-contour" href="#contact">Me contacter</a>
-        </Reveal>
+        </div>
       </div>
 
-      <Reveal className="portrait">
+      <div className="portrait">
         <div className="arche-ombre" />
         <div className="arche"><img src={photo} alt="Photo de Louis Bacquet" /></div>
         <div className="autocollant">
           <span className="point-vert" />Dispo pour une alternance
           <small>Côte d'Opale → Lille · permis B</small>
         </div>
-      </Reveal>
+      </div>
     </header>
   );
 }

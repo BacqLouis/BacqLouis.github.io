@@ -25,7 +25,7 @@ export default function Competences() {
           </Reveal>
         ))}
       </div>
-      <Reveal as="p" className="langues"><b>Langues</b>{langues}</Reveal>
+      <p className="langues"><b>Langues</b>{langues}</p>
 
       <Reveal className="methode-ia papier scotch">
         <div>

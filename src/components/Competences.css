@@ -24,6 +24,11 @@
 .methode-ia h4 { font-size: 24px; font-weight: 800; margin-bottom: 6px; }
 .methode-ia p { color: var(--encre-douce); font-size: 17px; }
 
+/* les fiches se posent l'une après l'autre */
+.groupe:nth-child(2) { --delai: .1s; }
+.groupe:nth-child(3) { --delai: .2s; }
+.groupe:nth-child(4) { --delai: .3s; }
+
 @media (max-width: 900px) {
   .groupes { grid-template-columns: 1fr; }
 }

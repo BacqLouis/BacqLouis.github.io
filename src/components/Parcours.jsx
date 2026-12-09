@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import Reveal from './Reveal.jsx';
 import Titre from './Titre.jsx';
 import { parcours } from '../data/profil.js';
 import './Parcours.css';
@@ -42,12 +41,12 @@ export default function Parcours() {
         <div className="frise-remplie" style={{ height: remplissage }} />
         {parcours.map((etape, i) => (
           <div key={etape.titre} ref={(el) => (etapesRef.current[i] = el)}>
-            <Reveal className={`etape ${i < allumees ? 'allumee' : ''}`}>
+            <div className={`etape ${i < allumees ? 'allumee' : ''}`}>
               <div className="etape-quand">{etape.quand}</div>
               <h4>{etape.titre}</h4>
               <div className="etape-ou">{etape.ou}</div>
               <p>{etape.texte}</p>
-            </Reveal>
+            </div>
           </div>
         ))}
       </div>

@@ -56,6 +56,11 @@
 .carte-lien { color: var(--copper-d); white-space: nowrap; }
 .carte .stack span { font-size: 13px; padding: 4px 11px; }
 
+/* les fiches se posent l'une après l'autre */
+.carte:nth-child(2) { --delai: .1s; }
+.carte:nth-child(3) { --delai: .2s; }
+.carte:nth-child(4) { --delai: .3s; }
+
 @media (max-width: 900px) {
   .projet-phare { grid-template-columns: 1fr; margin-bottom: 90px; }
   .projet-cote { position: static; }

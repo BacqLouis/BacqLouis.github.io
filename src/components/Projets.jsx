@@ -23,28 +23,28 @@ export default function Projets() {
       {/* Lane Lab : le texte reste collé à gauche pendant que les captures défilent */}
       <article className="projet-phare">
         <div className="projet-cote">
-          <Reveal className="projet-contexte">
+          <div className="projet-contexte">
             <img src={laneLab.icone} alt="" />{laneLab.contexte}
-          </Reveal>
-          <Reveal as="h3">{laneLab.titre}</Reveal>
-          <Reveal as="p">{laneLab.description}</Reveal>
-          <Reveal><Stack technos={laneLab.stack} fortes={laneLab.stackForte} /></Reveal>
-          <Reveal className="boutons">
+          </div>
+          <h3>{laneLab.titre}</h3>
+          <p>{laneLab.description}</p>
+          <Stack technos={laneLab.stack} fortes={laneLab.stackForte} />
+          <div className="boutons">
             <a className="btn btn-plein" href={laneLab.telechargement} target="_blank" rel="noreferrer">Télécharger l'appli</a>
-          </Reveal>
+          </div>
         </div>
         <div className="captures">
-          <Reveal as="figure" className="capture">
+          <figure className="capture">
             <div className="overlay-duo">
               {laneLab.overlay.map((img) => <img key={img.alt} src={img.src} alt={img.alt} />)}
             </div>
             <figcaption><b>{laneLab.legendeOverlay.titre}</b> {laneLab.legendeOverlay.texte}</figcaption>
-          </Reveal>
+          </figure>
           {laneLab.captures.map((c) => (
-            <Reveal as="figure" className="capture" key={c.alt}>
+            <figure className="capture" key={c.alt}>
               <img src={c.src} alt={c.alt} />
               <figcaption><b>{c.titre}</b> {c.texte}</figcaption>
-            </Reveal>
+            </figure>
           ))}
         </div>
       </article>
@@ -52,17 +52,17 @@ export default function Projets() {
       {/* Produit Caméléon : comparateur avant / après */}
       <article className="projet-phare">
         <div className="projet-cote">
-          <Reveal className="projet-contexte">{cameleon.contexte}</Reveal>
-          <Reveal as="h3">{cameleon.titre}</Reveal>
-          <Reveal as="p">{cameleon.description} <b>Fais glisser l'image →</b></Reveal>
-          <Reveal><Stack technos={cameleon.stack} fortes={cameleon.stackForte} /></Reveal>
-          <Reveal className="boutons">
+          <div className="projet-contexte">{cameleon.contexte}</div>
+          <h3>{cameleon.titre}</h3>
+          <p>{cameleon.description} <b>Fais glisser l'image →</b></p>
+          <Stack technos={cameleon.stack} fortes={cameleon.stackForte} />
+          <div className="boutons">
             <a className="btn btn-plein" href={cameleon.lien} target="_blank" rel="noreferrer">Essayer la fiche</a>
-          </Reveal>
+          </div>
         </div>
-        <Reveal>
+        <div>
           <Comparateur avant={cameleon.avant} apres={cameleon.apres} />
-        </Reveal>
+        </div>
       </article>
 
       {/* Les autres projets en fiches papier ; une fiche avec un lien devient cliquable */}

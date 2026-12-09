@@ -11,6 +11,11 @@
 .chiffre p { color: var(--encre-douce); font-size: 15.5px; }
 .chiffre p strong { display: block; color: var(--encre); font-weight: 800; font-size: 17px; }
 
+/* les fiches se posent l'une après l'autre */
+.chiffre:nth-child(2) { --delai: .1s; }
+.chiffre:nth-child(3) { --delai: .2s; }
+.chiffre:nth-child(4) { --delai: .3s; }
+
 @media (max-width: 900px) {
   .apropos { grid-template-columns: 1fr; }
   .chiffre:nth-child(even) { margin-left: 0; }
