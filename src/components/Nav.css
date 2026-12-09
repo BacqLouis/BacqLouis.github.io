@@ -19,6 +19,31 @@
 .nav ul a:hover, .nav ul a.actif { color: var(--cream); }
 .nav ul a:hover::after, .nav ul a.actif::after { width: 100%; }
 
+/* --- bouton burger : deux traits qui se croisent en X quand le menu est ouvert --- */
+.burger { display: none; }
+
 @media (max-width: 900px) {
-  .nav ul { display: none; }
+  .burger {
+    display: grid; place-content: center; gap: 7px; width: 44px; height: 44px;
+    border: 1.5px solid var(--line); border-radius: 50%; background: none; cursor: pointer;
+  }
+  .burger span { display: block; width: 18px; height: 2px; background: var(--cream); transition: transform .3s; }
+  .menu-ouvert .burger span:first-child { transform: translateY(4.5px) rotate(45deg); }
+  .menu-ouvert .burger span:last-child { transform: translateY(-4.5px) rotate(-45deg); }
+
+  /* menu plein écran ; z-index -1 = sous le logo et le bouton, mais au-dessus de la page */
+  .nav ul {
+    position: fixed; inset: 0; z-index: -1; background: var(--bg);
+    flex-direction: column; justify-content: center; gap: 6px; padding: 0 8vw;
+    visibility: hidden; opacity: 0; transition: opacity .3s, visibility .3s;
+  }
+  .menu-ouvert ul { visibility: visible; opacity: 1; }
+  /* backdrop-filter casserait le plein écran du menu : on l'enlève quand il est ouvert */
+  .nav.menu-ouvert { backdrop-filter: none; background: var(--bg); }
+
+  .nav ul li { translate: 0 24px; opacity: 0; transition: translate .4s, opacity .4s; transition-delay: calc(var(--i) * 60ms); }
+  .menu-ouvert ul li { translate: 0 0; opacity: 1; }
+  .nav ul a { font-size: 44px; font-weight: 800; letter-spacing: -.04em; color: var(--cream); }
+  .nav ul a.actif { color: var(--copper); }
+  .nav ul a::after { display: none; }
 }

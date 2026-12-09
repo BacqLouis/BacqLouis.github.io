@@ -15,11 +15,13 @@ const liens = [
  * - la progression (0 à 100 %) pour la barre orange ;
  * - si on a quitté le haut de page (fond de la barre plus opaque) ;
  * - la section en cours, pour souligner le bon lien.
+ * Sur téléphone, les liens sont cachés derrière un bouton burger (état `ouvert`).
  */
 export default function Nav() {
   const [progression, setProgression] = useState(0);
   const [opaque, setOpaque] = useState(false);
   const [active, setActive] = useState(null);
+  const [ouvert, setOuvert] = useState(false);
 
   useEffect(() => {
     function auDefilement() {
@@ -40,15 +42,41 @@ export default function Nav() {
     return () => window.removeEventListener('scroll', auDefilement);
   }, []);
 
+  // Menu ouvert : on bloque le défilement de la page derrière, et Échap le referme.
+  useEffect(() => {
+    if (!ouvert) return;
+    document.body.style.overflow = 'hidden';
+    function touche(e) {
+      if (e.key === 'Escape') setOuvert(false);
+    }
+    window.addEventListener('keydown', touche);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', touche);
+    };
+  }, [ouvert]);
+
   return (
     <>
       <div className="progression" style={{ width: `${progression}%` }} />
-      <nav className={`nav ${opaque ? 'opaque' : ''}`} aria-label="Navigation principale">
-        <a href="#" className="logo" aria-label="Retour en haut">LB<span>.</span></a>
-        <ul>
-          {liens.map((lien) => (
-            <li key={lien.id}>
-              <a href={`#${lien.id}`} className={active === lien.id ? 'actif' : ''}>{lien.label}</a>
+      <nav className={`nav ${opaque ? 'opaque' : ''} ${ouvert ? 'menu-ouvert' : ''}`} aria-label="Navigation principale">
+        <a href="#" className="logo" aria-label="Retour en haut" onClick={() => setOuvert(false)}>LB<span>.</span></a>
+        <button
+          className="burger"
+          aria-expanded={ouvert}
+          aria-controls="menu-principal"
+          aria-label={ouvert ? 'Fermer le menu' : 'Ouvrir le menu'}
+          onClick={() => setOuvert(!ouvert)}
+        >
+          <span /><span />
+        </button>
+        <ul id="menu-principal">
+          {liens.map((lien, i) => (
+            // --i sert à décaler l'apparition de chaque lien dans le menu téléphone
+            <li key={lien.id} style={{ '--i': i }}>
+              <a href={`#${lien.id}`} className={active === lien.id ? 'actif' : ''} onClick={() => setOuvert(false)}>
+                {lien.label}
+              </a>
             </li>
           ))}
         </ul>
