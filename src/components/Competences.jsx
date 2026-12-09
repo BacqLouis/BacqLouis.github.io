@@ -9,7 +9,7 @@ export default function Competences() {
       <Titre>Compétences</Titre>
       <div className="groupes">
         {competences.map((g) => (
-          <Reveal key={g.groupe} className="groupe">
+          <Reveal key={g.groupe} className="groupe papier">
             <h4>{g.groupe}</h4>
             <ul>
               {g.liste.map((c) => (
@@ -27,10 +27,9 @@ export default function Competences() {
       </div>
       <Reveal as="p" className="langues"><b>Langues</b>{langues}</Reveal>
 
-      <Reveal className="methode-ia">
-        <div className="methode-ia-sigle">IA</div>
+      <Reveal className="methode-ia papier scotch">
         <div>
-          <h4>Comment je bosse avec des agents</h4>
+          <h4>Comment je bosse avec des agents IA</h4>
           <p>
             Je découpe le travail en tâches, je les confie à des agents, puis je relis et je teste tout.
             Le code que je ne comprends pas, je le fais expliquer avant de le garder.

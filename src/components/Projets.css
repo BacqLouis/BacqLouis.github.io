@@ -39,26 +39,26 @@
 .etiquette.gauche { left: 14px; }
 .etiquette.droite { right: 14px; }
 
-/* --- petites cartes --- */
-.cartes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: start; }
-.carte {
-  background: var(--card); border-radius: 24px; padding: 28px; overflow: hidden;
-  display: flex; flex-direction: column; gap: 12px;
-}
-.carte.in { transition: opacity .7s ease, transform .3s, background .3s; }
-.carte.in:hover { transform: translateY(-6px); background: #1f232a; }
-.carte-image { margin: -28px -28px 6px; aspect-ratio: 16 / 10; overflow: hidden; }
-.carte-image img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .5s; }
-.carte:hover .carte-image img { transform: scale(1.05); }
-.carte-annee { font-size: 14px; color: var(--copper); font-weight: 700; }
-.carte h4 { font-size: 24px; line-height: 1.15; letter-spacing: -.02em; }
-.carte p { color: var(--muted); font-size: 15.5px; }
-.carte-lien { color: var(--copper); white-space: nowrap; }
+/* --- autres projets : fiches papier (style commun .papier dans index.css) --- */
+.cartes { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 50px 44px; padding-top: 20px; }
+.carte { width: min(340px, 100%); padding: 18px 18px 24px; display: flex; flex-direction: column; gap: 10px; text-decoration: none; }
+/* chaque fiche penche un peu différemment, et celle du milieu descend */
+.carte:nth-child(1) { --angle: -3deg; }
+.carte:nth-child(2) { --angle: 2deg; margin-top: 40px; }
+.carte:nth-child(3) { --angle: -1.5deg; margin-top: 10px; }
+.carte-image { aspect-ratio: 16 / 10; overflow: hidden; margin-bottom: 6px; }
+.carte-image img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.carte-titre { display: grid; place-items: center; background: #e5ddd0; color: #8a8174; font-size: 54px; font-weight: 800; letter-spacing: -.04em; }
+.carte-terminal { background: #16130f; color: var(--live); font-family: ui-monospace, Consolas, monospace; font-size: 15px; line-height: 1.7; padding: 16px; }
+.carte-annee { font-size: 14px; color: var(--copper-d); font-weight: 700; }
+.carte h4 { font-size: 26px; line-height: 1.1; letter-spacing: -.03em; font-weight: 800; }
+.carte p { color: var(--encre-douce); font-size: 15.5px; }
+.carte-lien { color: var(--copper-d); white-space: nowrap; }
 .carte .stack span { font-size: 13px; padding: 4px 11px; }
 
 @media (max-width: 900px) {
   .projet-phare { grid-template-columns: 1fr; margin-bottom: 90px; }
   .projet-cote { position: static; }
-  .cartes { grid-template-columns: 1fr; }
+  .carte:nth-child(n) { margin-top: 0; }
   .overlay-duo { padding: 14px; gap: 10px; }
 }

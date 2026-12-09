@@ -54,11 +54,15 @@ export const autresProjets = [
     titre: 'Site événementiel « Full AI »',
     texte: 'Site entièrement codé par des agents IA. Projet de groupe (4 pers.).',
     stack: ['Agents IA', 'Web'],
+    // pas de capture : on affiche un gros titre à la place
+    visuel: { type: 'titre', texte: 'Full AI' },
   },
   {
     annee: 'BUT · en binôme',
     titre: 'Jeu textuel en C',
     texte: 'Architecture, mécaniques du jeu et interactions, codées à la main.',
     stack: ['C'],
+    // pas de capture : un faux terminal, puisque le jeu se joue dans le terminal
+    visuel: { type: 'terminal', lignes: ['> Tu entres dans la salle.', '> Que fais-tu ?', '> _'] },
   },
 ];

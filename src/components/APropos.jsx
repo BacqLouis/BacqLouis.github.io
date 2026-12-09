@@ -14,7 +14,7 @@ export default function APropos() {
         </Reveal>
         <div className="chiffres">
           {chiffres.map((c) => (
-            <Reveal key={c.titre} className="chiffre">
+            <Reveal key={c.titre} className="chiffre papier">
               <b>{c.valeur}</b>
               <p><strong>{c.titre}</strong>{c.texte}</p>
             </Reveal>

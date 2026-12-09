@@ -1,32 +1,29 @@
-.groupes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
-.groupe { background: var(--card); border-radius: 24px; padding: 30px; }
-.groupe h4 { font-size: 22px; margin-bottom: 14px; }
+.groupes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 34px 40px; }
+/* notes papier (style commun .papier dans index.css), penchées un coup à gauche, un coup à droite */
+.groupe { padding: 28px 30px; }
+.groupe:nth-child(odd) { --angle: -1.2deg; }
+.groupe:nth-child(even) { --angle: 1.2deg; }
+.groupe h4 { font-size: 22px; font-weight: 800; margin-bottom: 14px; }
 .groupe ul { list-style: none; }
 .groupe li {
   display: flex; justify-content: space-between; align-items: center; gap: 16px;
-  padding: 11px 0; border-top: 1px solid var(--line); font-weight: 500;
+  padding: 11px 0; border-top: 1px dashed #cfc5b5; font-weight: 600;
 }
-.groupe .detail { display: block; font-size: 13.5px; font-weight: 400; color: var(--muted); margin-top: 2px; }
+.groupe .detail { display: block; font-size: 13.5px; font-weight: 400; color: var(--encre-douce); margin-top: 2px; }
 
-.niveau { font-size: 14px; font-weight: 500; color: var(--muted); white-space: nowrap; }
-.niveau.intermediaire { color: var(--cream); }
-.niveau.avance { color: var(--copper); font-weight: 700; }
-.niveau.notions { color: #6f6a63; }
-.niveau.apprends { color: var(--amber); }
+.niveau { font-size: 14px; font-weight: 500; color: var(--encre-douce); white-space: nowrap; }
+.niveau.intermediaire { color: var(--encre); font-weight: 600; }
+.niveau.avance { color: var(--copper-d); font-weight: 800; }
+.niveau.notions { color: #8f877b; }
+.niveau.apprends { color: #b45309; font-weight: 700; }
 
-.langues { margin-top: 18px; color: var(--muted); }
+.langues { margin-top: 32px; color: var(--muted); }
 .langues b { color: var(--cream); margin-right: 10px; }
 
-.methode-ia {
-  margin-top: 22px; padding: 34px; border-radius: 24px;
-  background: linear-gradient(120deg, #2a1a10, var(--card) 60%); border: 1px solid #4a2c18;
-  display: grid; grid-template-columns: auto 1fr; gap: 30px; align-items: center;
-}
-.methode-ia-sigle { font-size: 64px; font-weight: 800; color: var(--copper); letter-spacing: -.05em; line-height: 1; }
-.methode-ia h4 { font-size: 24px; margin-bottom: 6px; }
-.methode-ia p { color: var(--muted); }
+.methode-ia { margin: 50px auto 0; max-width: 820px; padding: 34px 38px 30px; --angle: -.8deg; }
+.methode-ia h4 { font-size: 24px; font-weight: 800; margin-bottom: 6px; }
+.methode-ia p { color: var(--encre-douce); font-size: 17px; }
 
 @media (max-width: 900px) {
   .groupes { grid-template-columns: 1fr; }
-  .methode-ia { grid-template-columns: 1fr; gap: 12px; }
 }

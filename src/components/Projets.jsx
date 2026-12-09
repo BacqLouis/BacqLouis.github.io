@@ -65,12 +65,18 @@ export default function Projets() {
         </Reveal>
       </article>
 
-      {/* Les autres projets en cartes ; une carte avec un lien devient cliquable */}
+      {/* Les autres projets en fiches papier ; une fiche avec un lien devient cliquable */}
       <div className="cartes">
         {autresProjets.map((p) => {
           const contenu = (
             <>
               {p.image && <div className="carte-image"><img src={p.image} alt={p.titre} /></div>}
+              {p.visuel?.type === 'titre' && <div className="carte-image carte-titre">{p.visuel.texte}</div>}
+              {p.visuel?.type === 'terminal' && (
+                <div className="carte-image carte-terminal" aria-hidden="true">
+                  {p.visuel.lignes.map((l) => <div key={l}>{l}</div>)}
+                </div>
+              )}
               <span className="carte-annee">{p.annee}</span>
               <h4>{p.titre}</h4>
               <p>{p.texte} {p.lien && <b className="carte-lien">Voir le site ↗</b>}</p>
@@ -78,9 +84,9 @@ export default function Projets() {
             </>
           );
           return p.lien ? (
-            <Reveal as="a" key={p.titre} className="carte" href={p.lien} target="_blank" rel="noreferrer">{contenu}</Reveal>
+            <Reveal as="a" key={p.titre} className="carte papier scotch" href={p.lien} target="_blank" rel="noreferrer">{contenu}</Reveal>
           ) : (
-            <Reveal key={p.titre} className="carte">{contenu}</Reveal>
+            <Reveal key={p.titre} className="carte papier scotch">{contenu}</Reveal>
           );
         })}
       </div>
