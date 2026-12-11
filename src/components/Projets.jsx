@@ -71,7 +71,6 @@ export default function Projets() {
           const contenu = (
             <>
               {p.image && <div className="carte-image"><img src={p.image} alt={p.titre} /></div>}
-              {p.visuel?.type === 'titre' && <div className="carte-image carte-titre">{p.visuel.texte}</div>}
               {p.visuel?.type === 'terminal' && (
                 <div className="carte-image carte-terminal" aria-hidden="true">
                   {p.visuel.lignes.map((l) => <div key={l}>{l}</div>)}

@@ -7,6 +7,7 @@ import plan from '../assets/lanelab-plan.jpg';
 import decatChaussettes from '../assets/decat-chaussettes.jpg';
 import decatVelo from '../assets/decat-velo.jpg';
 import sowAccueil from '../assets/sow-accueil.jpg';
+import fullaiAccueil from '../assets/fullai-accueil.jpg';
 
 export const laneLab = {
   icone: lanelabIcon,
@@ -54,8 +55,8 @@ export const autresProjets = [
     titre: 'Site événementiel « Full AI »',
     texte: 'Site entièrement codé par des agents IA. Projet de groupe (4 pers.).',
     stack: ['Agents IA', 'Web'],
-    // pas de capture : on affiche un gros titre à la place
-    visuel: { type: 'titre', texte: 'Full AI' },
+    image: fullaiAccueil,
+    lien: 'https://rassemblement-ia.jrcan.dev/conference-ia-2026/',
   },
   {
     annee: 'BUT · en binôme',
